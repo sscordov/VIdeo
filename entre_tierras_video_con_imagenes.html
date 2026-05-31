@@ -1,0 +1,331 @@
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+#stage{width:100%;aspect-ratio:16/9;background:#1A1411;position:relative;overflow:hidden;font-family:Georgia,serif;cursor:pointer;border-radius:8px 8px 0 0}
+.scene{position:absolute;inset:0;opacity:0;transition:opacity 0.7s ease;display:flex;align-items:center;justify-content:center}
+.scene.active{opacity:1}
+.bg-img{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 8s ease}
+.scene.active .bg-img{transform:scale(1.06)}
+.overlay{position:absolute;inset:0}
+
+/* S1 */
+#s1 .bg-img{background-image:url('https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=1200')}
+#s1 .overlay{background:linear-gradient(135deg,rgba(26,20,17,0.72) 0%,rgba(26,20,17,0.45) 100%)}
+.flask-svg{position:absolute;right:8%;top:50%;transform:translateY(-50%);opacity:0;filter:drop-shadow(0 0 12px rgba(181,115,65,0.4))}
+.flask-svg.go{animation:fadeInRight 1s 0.3s forwards}
+@keyframes fadeInRight{from{opacity:0;transform:translateY(-50%) translateX(30px)}to{opacity:1;transform:translateY(-50%) translateX(0)}}
+.s1-text{position:absolute;bottom:14%;left:6%;right:40%;color:#E8DBC2;font-size:clamp(16px,3.5vw,32px);line-height:1.3;letter-spacing:0.01em}
+.s1-text span{opacity:0;display:inline}
+.s1-text span.show{animation:wordIn 0.35s ease forwards}
+@keyframes wordIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.s1-em{color:#B57341;font-style:italic}
+.s1-sub{position:absolute;bottom:7%;left:6%;font-family:Calibri,sans-serif;font-size:clamp(8px,1.4vw,12px);color:#8C7E6E;letter-spacing:0.3em;opacity:0}
+.s1-sub.go{animation:fadeInUp 0.6s 2.2s forwards}
+
+/* S2 */
+#s2 .bg-img{background-image:url('https://images.pexels.com/photos/1695052/pexels-photo-1695052.jpeg?auto=compress&cs=tinysrgb&w=1200')}
+#s2 .overlay{background:linear-gradient(to right,rgba(26,20,17,0.88) 45%,rgba(26,20,17,0.3) 100%)}
+.s2-content{position:absolute;left:6%;top:50%;transform:translateY(-50%);width:50%;opacity:0}
+.s2-content.go{animation:fadeInUp 0.8s forwards}
+.s2-brand{font-size:clamp(20px,4vw,38px);color:#E8DBC2;letter-spacing:0.1em;text-transform:uppercase}
+.s2-sub{font-family:Calibri,sans-serif;font-size:clamp(8px,1.5vw,12px);color:#B57341;letter-spacing:0.4em;text-transform:uppercase;margin:4px 0 14px}
+.s2-tag{font-size:clamp(12px,2.4vw,20px);color:#E8DBC2;font-style:italic;line-height:1.4}
+.s2-tag em{color:#B57341;font-style:italic}
+.s2-beans{position:absolute;right:5%;top:50%;transform:translateY(-50%);width:38%;opacity:0;border-radius:4px;overflow:hidden}
+.s2-beans.go{animation:fadeIn 1s 0.6s forwards}
+.s2-beans img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.icon-row{display:flex;gap:10px;margin-top:14px;align-items:center}
+.icon-dot{width:8px;height:8px;border-radius:50%;background:#B57341}
+.icon-dot2{width:8px;height:8px;border-radius:50%;background:#5C6B3F}
+.icon-line{flex:1;height:1px;background:linear-gradient(to right,#B57341,#5C6B3F);opacity:0.5}
+
+/* S3 */
+#s3{flex-direction:row}
+.half{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 0 8% 0;position:relative;overflow:hidden;opacity:0;transform:translateY(28px)}
+.half.go{animation:riseIn 0.7s forwards}
+@keyframes riseIn{to{opacity:1;transform:none}}
+.half-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 8s ease}
+.scene.active .half-bg{transform:scale(1.08)}
+.half-left .half-bg{background-image:url('https://images.pexels.com/photos/2074130/pexels-photo-2074130.jpeg?auto=compress&cs=tinysrgb&w=800')}
+.half-right .half-bg{background-image:url('https://images.pexels.com/photos/373639/pexels-photo-373639.jpeg?auto=compress&cs=tinysrgb&w=800')}
+.half-left .half-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(92,107,63,0.92) 35%,rgba(92,107,63,0.4) 100%)}
+.half-right .half-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(232,219,194,0.95) 35%,rgba(232,219,194,0.45) 100%)}
+.half-inner{position:relative;z-index:2;text-align:center;padding:0 8%}
+.half-num{font-family:Calibri,sans-serif;font-size:clamp(8px,1.4vw,11px);letter-spacing:0.35em;font-weight:bold;margin-bottom:6px}
+.half-title{font-size:clamp(14px,2.8vw,22px);margin-bottom:8px;line-height:1.2}
+.half-desc{font-family:Calibri,sans-serif;font-size:clamp(8px,1.4vw,12px);line-height:1.5}
+.half-left .half-num,.half-left .half-desc{color:#C5D88E}
+.half-left .half-title{color:#E8DBC2}
+.half-right .half-num,.half-right .half-desc{color:#8E5A30}
+.half-right .half-title{color:#1A1411}
+
+/* S4 */
+#s4 .bg-img{background-image:url('https://images.pexels.com/photos/942862/pexels-photo-942862.jpeg?auto=compress&cs=tinysrgb&w=1200')}
+#s4 .overlay{background:rgba(241,231,212,0.91)}
+.s4-top{position:absolute;top:6%;left:0;right:0;text-align:center;font-family:Calibri,sans-serif;font-size:clamp(7px,1.3vw,11px);letter-spacing:0.35em;color:#8E5A30;font-weight:bold}
+.cards-row{position:absolute;bottom:10%;left:4%;right:4%;display:flex;gap:2%}
+.kpi-card{flex:1;background:rgba(247,240,225,0.96);border:1px solid #D5C5A8;border-top:4px solid #B57341;border-radius:3px;padding:5% 4%;text-align:center;opacity:0;transform:translateY(22px)}
+.kpi-card:nth-child(2){border-top-color:#5C6B3F}
+.kpi-card:nth-child(3){border-top-color:#8E5A30}
+.kpi-card.go{animation:riseIn 0.6s forwards}
+.kpi-val{font-size:clamp(16px,3.2vw,28px);font-weight:bold}
+.kpi-card:nth-child(1) .kpi-val{color:#B57341}
+.kpi-card:nth-child(2) .kpi-val{color:#5C6B3F}
+.kpi-card:nth-child(3) .kpi-val{color:#8E5A30}
+.kpi-lbl{font-family:Calibri,sans-serif;font-size:clamp(7px,1.2vw,11px);color:#8C7E6E;margin-top:5px}
+.trends-strip{position:absolute;top:14%;left:4%;right:4%;display:flex;gap:10px;opacity:0}
+.trends-strip.go{animation:fadeIn 0.8s 0.3s forwards}
+.trend-pill{flex:1;background:rgba(26,20,17,0.07);border-radius:2px;padding:3px 6px;text-align:center;border-left:3px solid #B57341}
+.trend-pill:nth-child(2){border-left-color:#5C6B3F}
+.trend-pill:nth-child(3){border-left-color:#8E5A30}
+.trend-kw{font-family:Calibri,sans-serif;font-size:clamp(7px,1.1vw,10px);color:#8E5A30;font-weight:bold;letter-spacing:0.1em}
+.trend-pct{font-size:clamp(13px,2.2vw,20px);color:#1A1411;font-weight:bold}
+.trend-desc{font-family:Calibri,sans-serif;font-size:clamp(6px,1vw,9px);color:#8C7E6E}
+
+/* S5 */
+#s5 .bg-img{background-image:url('https://images.pexels.com/photos/1170659/pexels-photo-1170659.jpeg?auto=compress&cs=tinysrgb&w=1200')}
+#s5 .overlay{background:linear-gradient(to top,rgba(26,20,17,0.92) 40%,rgba(26,20,17,0.55) 100%)}
+.s5-content{position:absolute;bottom:20%;left:0;right:0;text-align:center;opacity:0}
+.s5-content.go{animation:fadeInUp 0.8s forwards}
+.s5-brand{font-size:clamp(18px,3.8vw,34px);color:#E8DBC2;letter-spacing:0.08em}
+.s5-year{font-family:Calibri,sans-serif;font-size:clamp(8px,1.5vw,13px);color:#B57341;letter-spacing:0.35em;margin:4px 0 8px}
+.s5-claim{font-size:clamp(11px,2.2vw,18px);color:#8C7E6E;font-style:italic}
+.cta-btn{position:absolute;bottom:6%;left:50%;transform:translateX(-50%) scale(0.85);background:#B57341;color:#1A1411;border:none;padding:clamp(8px,1.5vw,13px) clamp(22px,4.5vw,48px);font-family:Georgia,serif;font-size:clamp(10px,1.8vw,16px);letter-spacing:0.08em;border-radius:2px;cursor:pointer;opacity:0;font-weight:bold}
+.cta-btn.go{animation:btnPop 0.7s 1s forwards}
+@keyframes btnPop{from{opacity:0;transform:translateX(-50%) scale(0.85)}to{opacity:1;transform:translateX(-50%) scale(1)}}
+.cta-btn:hover{background:#d4914e}
+
+/* shared */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{to{opacity:1}}
+@keyframes fadeInRight{from{opacity:0;transform:translateY(-50%) translateX(30px)}to{opacity:1;transform:translateY(-50%) translateX(0)}}
+
+/* progress + controls */
+#pbar{height:3px;background:#2a1e17;position:relative;overflow:hidden}
+#pfill{position:absolute;left:0;top:0;bottom:0;background:#B57341;width:0%;transition:width 0.1s linear}
+#controls{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--color-background-secondary);border-radius:0 0 8px 8px;border:0.5px solid var(--color-border-tertiary);border-top:none}
+#play-btn{width:30px;height:30px;border-radius:50%;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;color:var(--color-text-primary);font-size:15px}
+#play-btn:hover{background:var(--color-background-secondary)}
+#time-disp{font-family:var(--font-mono);font-size:11px;color:var(--color-text-secondary);min-width:52px}
+.sis{display:flex;gap:3px;flex:1}
+.si{flex:1;height:3px;border-radius:2px;background:var(--color-border-tertiary);cursor:pointer;transition:background 0.2s}
+.si.done{background:#B57341}
+.si.active{background:#d4914e}
+#slabel{font-size:11px;color:var(--color-text-secondary);font-family:var(--font-sans);min-width:90px;text-align:right}
+.hint{font-size:11px;color:var(--color-text-tertiary);text-align:center;padding:5px 0 2px;font-family:var(--font-sans)}
+</style>
+
+<h2 class="sr-only">Video animado con imágenes reales de café — Entre Tierras Coffee Lab, 30 segundos</h2>
+
+<div id="stage" onclick="togglePlay()">
+
+  <!-- ESCENA 1: El Gancho -->
+  <div class="scene" id="s1">
+    <div class="bg-img"></div>
+    <div class="overlay"></div>
+    <svg class="flask-svg" id="flask" width="clamp(60px,12vw,110px)" height="clamp(75px,15vw,138px)" viewBox="0 0 90 112" fill="none">
+      <path d="M32 10 L32 50 L8 90 Q3 102 12 107 L78 107 Q87 102 82 90 L58 50 L58 10 Z" stroke="#B57341" stroke-width="2.5" fill="rgba(181,115,65,0.1)"/>
+      <line x1="24" y1="10" x2="66" y2="10" stroke="#B57341" stroke-width="2.5"/>
+      <circle cx="35" cy="82" r="4" fill="#B57341" opacity="0.7"/>
+      <circle cx="58" cy="92" r="3" fill="#B57341" opacity="0.5"/>
+      <circle cx="45" cy="100" r="3.5" fill="#B57341" opacity="0.6"/>
+      <path d="M42 30 Q50 26 55 32" stroke="#B57341" stroke-width="1.5" fill="none" opacity="0.5"/>
+    </svg>
+    <div class="s1-text" id="s1t">
+      <span id="w1">Un </span><span id="w2">café </span><span id="w3">no </span><span id="w4">es </span><span id="w5">un </span><span id="w6" class="s1-em">producto.</span>
+    </div>
+    <div class="s1-sub" id="s1sub">ENTRE TIERRAS COFFEE LAB · CÓRDOBA 2026</div>
+  </div>
+
+  <!-- ESCENA 2: Propuesta de Valor -->
+  <div class="scene" id="s2">
+    <div class="bg-img"></div>
+    <div class="overlay"></div>
+    <div class="s2-content" id="s2c">
+      <div class="s2-brand">Entre Tierras</div>
+      <div class="s2-sub">COFFEE · LAB</div>
+      <div class="s2-tag">Es una experiencia<br>de <em>co-creación.</em></div>
+      <div class="icon-row">
+        <div class="icon-dot"></div>
+        <div class="icon-line"></div>
+        <div class="icon-dot2"></div>
+      </div>
+      <div style="font-family:Calibri,sans-serif;font-size:clamp(8px,1.3vw,11px);color:#8C7E6E;margin-top:8px;letter-spacing:0.05em">El primer laboratorio sensorial de café colombiano en España</div>
+    </div>
+    <div class="s2-beans" id="s2b">
+      <img src="https://images.pexels.com/photos/1695052/pexels-photo-1695052.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Granos de café colombiano" style="width:100%;display:block;border-radius:4px"/>
+    </div>
+  </div>
+
+  <!-- ESCENA 3: Unidades Estratégicas -->
+  <div class="scene" id="s3" style="flex-direction:row">
+    <div class="half half-left" id="hl">
+      <div class="half-bg"></div>
+      <div class="half-ov"></div>
+      <div class="half-inner">
+        <div class="half-num">01 / LOCAL FÍSICO</div>
+        <div class="half-title">Aprender<br>haciendo</div>
+        <div class="half-desc">Selecciona el grano colombiano, elige la molienda y prepara tu café guiado por un barista especialista.</div>
+      </div>
+    </div>
+    <div class="half half-right" id="hr">
+      <div class="half-bg"></div>
+      <div class="half-ov"></div>
+      <div class="half-inner">
+        <div class="half-num">02 / E-COMMERCE</div>
+        <div class="half-title">Del cafetal<br>a tu taza</div>
+        <div class="half-desc">Trazabilidad digital completa: origen, finca, altitud y proceso en tu pantalla.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ESCENA 4: Datos Clave + Google Trends -->
+  <div class="scene" id="s4">
+    <div class="bg-img"></div>
+    <div class="overlay"></div>
+    <div class="s4-top">DATOS CLAVE · GOOGLE TRENDS · ENTRE TIERRAS COFFEE LAB</div>
+    <div class="trends-strip" id="tstrip">
+      <div class="trend-pill">
+        <div class="trend-kw">"CAFÉ DE ESPECIALIDAD"</div>
+        <div class="trend-pct">+67%</div>
+        <div class="trend-desc">interés Google · España 2022–26</div>
+      </div>
+      <div class="trend-pill">
+        <div class="trend-kw">"CAFÉ COLOMBIANO"</div>
+        <div class="trend-pct">+45%</div>
+        <div class="trend-desc">crecimiento búsquedas España</div>
+      </div>
+      <div class="trend-pill">
+        <div class="trend-kw">"TALLER BARISMO"</div>
+        <div class="trend-pct">+120%</div>
+        <div class="trend-desc">mayor crecimiento del sector</div>
+      </div>
+    </div>
+    <div class="cards-row">
+      <div class="kpi-card" id="k1">
+        <div class="kpi-val">80.000 €</div>
+        <div class="kpi-lbl">Inversión inicial</div>
+      </div>
+      <div class="kpi-card" id="k2">
+        <div class="kpi-val">12 meses</div>
+        <div class="kpi-lbl">Punto de equilibrio</div>
+      </div>
+      <div class="kpi-card" id="k3">
+        <div class="kpi-val">100%</div>
+        <div class="kpi-lbl">Posos a compost · sostenibilidad</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ESCENA 5: Cierre & CTA -->
+  <div class="scene" id="s5">
+    <div class="bg-img"></div>
+    <div class="overlay"></div>
+    <div class="s5-content" id="s5m">
+      <div class="s5-brand">Entre Tierras Coffee Lab</div>
+      <div class="s5-year">CÓRDOBA · 2026</div>
+      <div class="s5-claim">Únete a la revolución del café.</div>
+    </div>
+    <button class="cta-btn" id="ctabtn" onclick="event.stopPropagation();sendPrompt('Quiero saber más sobre cómo lanzar Entre Tierras Coffee Lab en Córdoba')">
+      Descubre la Experiencia ↗
+    </button>
+  </div>
+
+</div>
+
+<div id="pbar"><div id="pfill"></div></div>
+<div id="controls">
+  <div id="play-btn" onclick="togglePlay()"><i class="ti ti-player-play" id="picon"></i></div>
+  <div id="time-disp">0:00 / 0:30</div>
+  <div class="sis">
+    <div class="si" id="si0" onclick="jumpTo(0,event)" title="El Gancho"></div>
+    <div class="si" id="si1" onclick="jumpTo(1,event)" title="Propuesta de Valor"></div>
+    <div class="si" id="si2" onclick="jumpTo(2,event)" title="Unidades Estratégicas"></div>
+    <div class="si" id="si3" onclick="jumpTo(3,event)" title="Datos Clave"></div>
+    <div class="si" id="si4" onclick="jumpTo(4,event)" title="Cierre & CTA"></div>
+  </div>
+  <div id="slabel">Escena 1 / 5</div>
+</div>
+<div class="hint">▶ Clic para reproducir · Toca cada segmento para saltar de escena</div>
+
+<script>
+const TOTAL=30000;
+const ST=[0,3000,7000,11000,15000];
+const SN=["El Gancho","Propuesta de Valor","Unidades Estratégicas","Datos Clave + Trends","Cierre & CTA"];
+let playing=false,startT=null,elapsed=0,raf=null,curScene=-1,inited=[];
+
+function initScene(i){
+  if(inited[i])return; inited[i]=true;
+  if(i===0){
+    setTimeout(()=>{document.getElementById('flask').classList.add('go')},200);
+    ['w1','w2','w3','w4','w5','w6'].forEach((id,j)=>setTimeout(()=>document.getElementById(id).classList.add('show'),350+j*280));
+    setTimeout(()=>document.getElementById('s1sub').classList.add('go'),2300);
+  }else if(i===1){
+    setTimeout(()=>{document.getElementById('s2c').classList.add('go')},150);
+    setTimeout(()=>{document.getElementById('s2b').classList.add('go')},500);
+  }else if(i===2){
+    setTimeout(()=>{document.getElementById('hl').classList.add('go')},100);
+    setTimeout(()=>{document.getElementById('hr').classList.add('go')},380);
+  }else if(i===3){
+    setTimeout(()=>document.getElementById('tstrip').classList.add('go'),200);
+    ['k1','k2','k3'].forEach((id,j)=>setTimeout(()=>document.getElementById(id).classList.add('go'),500+j*380));
+  }else if(i===4){
+    setTimeout(()=>document.getElementById('s5m').classList.add('go'),150);
+    setTimeout(()=>document.getElementById('ctabtn').classList.add('go'),200);
+  }
+}
+
+function getScene(ms){for(let i=ST.length-1;i>=0;i--)if(ms>=ST[i])return i;return 0}
+
+function showScene(idx){
+  if(idx===curScene)return;
+  document.querySelectorAll('.scene').forEach((s,i)=>s.classList.toggle('active',i===idx));
+  curScene=idx; initScene(idx);
+  document.getElementById('slabel').textContent=`Escena ${idx+1} / 5`;
+}
+
+function updateUI(ms){
+  document.getElementById('pfill').style.width=Math.min(100,ms/TOTAL*100)+'%';
+  const s=Math.floor(ms/1000);
+  document.getElementById('time-disp').textContent=`0:${String(s).padStart(2,'0')} / 0:30`;
+  document.querySelectorAll('.si').forEach((el,i)=>{
+    el.classList.remove('active','done');
+    if(i<curScene)el.classList.add('done');
+    else if(i===curScene)el.classList.add('active');
+  });
+}
+
+function tick(ts){
+  if(!playing)return;
+  if(!startT)startT=ts;
+  elapsed=Math.min(TOTAL,ts-startT);
+  showScene(getScene(elapsed));
+  updateUI(elapsed);
+  if(elapsed<TOTAL){raf=requestAnimationFrame(tick)}
+  else{playing=false;document.getElementById('picon').className='ti ti-player-play';elapsed=0;startT=null;resetAll();showScene(0);updateUI(0)}
+}
+
+function togglePlay(){
+  if(playing){playing=false;cancelAnimationFrame(raf);document.getElementById('picon').className='ti ti-player-play'}
+  else{
+    playing=true;
+    if(elapsed>=TOTAL){elapsed=0;startT=null;inited=[];resetAll()}
+    startT=performance.now()-elapsed;
+    document.getElementById('picon').className='ti ti-player-pause';
+    raf=requestAnimationFrame(tick);
+  }
+}
+
+function jumpTo(idx,e){
+  if(e)e.stopPropagation();
+  elapsed=ST[idx]; startT=playing?performance.now()-elapsed:null;
+  if(!playing){showScene(idx);updateUI(elapsed)}
+}
+
+function resetAll(){
+  ['flask','s1sub','s2c','s2b','hl','hr','tstrip','k1','k2','k3','s5m','ctabtn'].forEach(id=>{const el=document.getElementById(id);if(el){el.classList.remove('go');void el.offsetWidth}});
+  ['w1','w2','w3','w4','w5','w6'].forEach(id=>{const el=document.getElementById(id);if(el){el.classList.remove('show');void el.offsetWidth}});
+}
+
+showScene(0);updateUI(0);
+</script>
